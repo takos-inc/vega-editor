@@ -1,0 +1,278 @@
+{
+  "Single-View Plots": {
+    "Bar Charts": [
+      {
+        "name": "bar",
+        "title": "Simple Bar Chart",
+        "description": "A bar chart encodes quantitative values as the extent of rectangular bars.",
+        "style": "background-size: auto 105%; background-position: center center !important;"
+      },
+      {
+        "name": "bar_size_responsive",
+        "title": "Responsive Bar Chart",
+        "description": "The bar gets automatically resized based on container size. To see how the bar gets automatically resized try this in [the editor](https://vega.github.io/editor/#/examples/vega-lite/bar_size_responsive)."
+      },
+      {
+        "name": "bar_aggregate",
+        "title": "Aggregate Bar Chart"
+      }
+    ],
+    "Histograms, Density Plots, and Dot Plots": [
+      {
+        "name": "histogram",
+        "title": "Histogram",
+        "style": "background-size: auto 105%; background-position: center center !important;"
+      },
+      {
+        "name": "bar_binned_data",
+        "title": "Histogram (from Binned Data)",
+        "style": "background-size: auto 105%; background-position: center center !important;"
+      },
+      {
+        "name": "histogram_log",
+        "title": "Log-scaled Histogram"
+      }
+    ],
+    "Scatter & Strip Plots": [
+      {
+        "name": "point_2d",
+        "title": "Scatterplot",
+        "style": "background-size: auto 105%; background-position: center center !important;"
+      },
+      {
+        "name": "tick_dot",
+        "title": "1D Strip Plot",
+        "style": "background-size: auto 50%; background-position-y: center !important;"
+      },
+      {
+        "name": "tick_strip",
+        "title": "Strip Plot",
+        "style": "background-size: auto 85%; background-position-y: center !important;"
+      }
+    ],
+    "Line Charts": [
+      {
+        "name": "line",
+        "title": "Line Chart",
+        "style": "background-size: auto 105%; background-position: center center !important;"
+      },
+      {
+        "name": "line_overlay",
+        "title": "Line Chart with Point Markers",
+        "style": "background-size: auto 105%; background-position: center center !important;",
+        "description": "By setting the `point` property of the line mark definition to an object defining a property of the overlaying point marks, we can overlay point markers on top of line. \n\n Notes&#58; (1) This is equivalent to adding another layer of point marks. \n (2) While `\"point\"` marks are normally semi-transparent, the overlay point marker has `opacity` = 1 by default."
+      },
+      {
+        "name": "line_overlay_stroked",
+        "title": "Line Chart with Stroked Point Markers",
+        "style": "background-size: auto 105%; background-position: center center !important;",
+        "description": "By setting the `point` property of the line mark definition to an object defining a property of the overlaying point marks, we can overlay point markers on top of line. Here we create stroked points by setting their `\"filled\"` to `false` and their `fill` to `\"white\"`. \n\n Notes&#58; (1) This is equivalent to adding another layer of point marks. \n (2) While `\"point\"` marks are normally semi-transparent, the overlay point marker has `opacity` = 1 by default."
+      }
+    ],
+    "Area Charts & Streamgraphs": [
+      {
+        "name": "area",
+        "title": "Area Chart"
+      },
+      {
+        "name": "area_gradient",
+        "title": "Area Chart with Gradient"
+      },
+      {
+        "name": "area_overlay",
+        "title": "Area Chart with Overlaying Lines and Point Markers"
+      }
+    ],
+    "Table-based Plots": [
+      {
+        "name": "rect_heatmap",
+        "title": "Table Heatmap",
+        "style": "background-size: auto"
+      },
+      {
+        "name": "rect_heatmap_weather",
+        "title": "Annual Weather Heatmap"
+      },
+      {
+        "name": "rect_binned_heatmap",
+        "title": "2D Histogram Heatmap"
+      }
+    ],
+    "Circular Plots": [
+      {
+        "name": "arc_pie",
+        "title": "Pie Chart",
+        "description": "A pie chart encodes proportional differences among a set of numeric values as the angular extent and area of a circular slice."
+      },
+      {
+        "name": "arc_pie_normalize_tooltip",
+        "title": "Pie Chart with percentage_tooltip",
+        "description": "A pie chart with a tooltip that shows the percentage covered by the hovered slice."
+      },
+      {
+        "name": "arc_donut",
+        "title": "Donut Chart",
+        "description": "A donut chart encodes proportional differences among a set of numeric values using angular extents."
+      }
+    ],
+    "Advanced Calculations": [
+      {
+        "name": "bar_percent_of_total",
+        "title": "Relative Bar Chart (Calculate Percentage of Total)"
+      },
+      {
+        "name": "joinaggregate_mean_difference",
+        "title": "Calculate Difference from Average"
+      },
+      {
+        "name": "joinaggregate_mean_difference_by_year",
+        "title": "Calculate Difference from Annual Average"
+      }
+    ]
+  },
+  "Composite Marks": {
+    "Error Bars & Error Bands": [
+      {
+        "name": "layer_point_errorbar_ci",
+        "title": "Error Bars Showing Confidence Interval"
+      },
+      {
+        "name": "layer_point_errorbar_stdev",
+        "title": "Error Bars Showing Standard Deviation"
+      },
+      {
+        "name": "layer_line_errorband_ci",
+        "title": "Line Chart with Confidence Interval Band"
+      }
+    ],
+    "Box Plots": [
+      {
+        "name": "boxplot_minmax_2D_vertical",
+        "title": "Box Plot with Min/Max Whiskers"
+      },
+      {
+        "name": "boxplot_2D_vertical",
+        "title": "Tukey Box Plot (1.5 IQR)"
+      },
+      {
+        "name": "boxplot_preaggregated",
+        "title": "Box Plot with Pre-Calculated Summaries"
+      }
+    ]
+  },
+  "Layered Plots": {
+    "Labeling & Annotation": [
+      {
+        "name": "layer_bar_labels",
+        "title": "Simple Bar Chart with Labels",
+        "style": "background-size: auto 70%; background-position-y: center;"
+      },
+      {
+        "name": "layer_bar_fruit",
+        "title": "Simple Bar Chart with Labels and Emojis"
+      },
+      {
+        "name": "layer_text_heatmap",
+        "title": "Layering text over heatmap",
+        "style": "background-size: auto 55%; background-position-y: center !important;"
+      }
+    ],
+    "Other Layered Plots": [
+      {
+        "name": "layer_candlestick",
+        "title": "Candlestick Chart"
+      },
+      {
+        "name": "layer_ranged_dot",
+        "title": "Ranged Dot Plot",
+        "style": "background-size: auto 70%; background-position-y: center;"
+      },
+      {
+        "name": "facet_bullet",
+        "title": "Bullet Chart"
+      }
+    ]
+  },
+  "Multi-View Displays": {
+    "Faceting (Trellis Plot / Small Multiples)": [
+      {
+        "name": "trellis_bar",
+        "title": "Trellis Bar Chart"
+      },
+      {
+        "name": "trellis_stacked_bar",
+        "title": "Trellis Stacked Bar Chart"
+      },
+      {
+        "name": "trellis_scatter",
+        "title": "Trellis Scatter Plot (wrapped)",
+        "png": true
+      }
+    ],
+    "Repeat & Concatenation": [
+      {
+        "name": "repeat_layer",
+        "title": "Repeat and Layer to Show Different Movie Measures"
+      },
+      {
+        "name": "vconcat_weather",
+        "title": "Vertical Concatenation",
+        "description": "Two vertically concatenated charts"
+      },
+      {
+        "name": "repeat_histogram",
+        "title": "Horizontally Repeated Charts",
+        "description": "Horizontally repeated charts that show the histograms of different parameters of cars in different countries."
+      }
+    ]
+  },
+  "Maps (Geographic Displays)": {
+    "": [
+      {
+        "name": "geo_choropleth",
+        "png": true,
+        "title": "Choropleth of Unemployment Rate per County"
+      },
+      {
+        "name": "geo_circle",
+        "png": true,
+        "title": "One Dot per Zipcode in the U.S."
+      },
+      {
+        "name": "geo_layer",
+        "png": true,
+        "title": "One Dot per Airport in the U.S. Overlayed on Geoshape"
+      }
+    ]
+  },
+  "Interactive": {
+    "Interactive Charts": [
+      {
+        "name": "interactive_bar_select_highlight",
+        "title": "Bar Chart with Highlighting on Hover and Selection on Click"
+      },
+      {
+        "name": "interactive_histogram_full_height_hover",
+        "title": "Histogram with Full-Height Hover Targets for Tooltip"
+      },
+      {
+        "name": "interactive_legend",
+        "title": "Interactive Legend"
+      }
+    ],
+    "Interactive Multi-View Displays": [
+      {
+        "name": "interactive_overview_detail",
+        "title": "Overview and Detail"
+      },
+      {
+        "name": "interactive_crossfilter",
+        "title": "Crossfilter (Filter)"
+      },
+      {
+        "name": "interactive_layered_crossfilter",
+        "title": "Crossfilter (Highlight)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "Bar Charts": [
+    {
+      "name": "bar-chart"
+    },
+    {
+      "name": "stacked-bar-chart"
+    },
+    {
+      "name": "grouped-bar-chart"
+    },
+    {
+      "name": "nested-bar-chart"
+    }
+  ],
+  "Line & Area Charts": [
+    {
+      "name": "line-chart"
+    },
+    {
+      "name": "area-chart"
+    },
+    {
+      "name": "stacked-area-chart"
+    },
+    {
+      "name": "horizon-graph"
+    }
+  ],
+  "Circular Charts": [
+    {
+      "name": "pie-chart"
+    },
+    {
+      "name": "donut-chart"
+    },
+    {
+      "name": "donut-chart-labelled"
+    },
+    {
+      "name": "radial-plot"
+    }
+  ],
+  "Scatter Plots": [
+    {
+      "name": "scatter-plot"
+    },
+    {
+      "name": "scatter-plot-null-values"
+    },
+    {
+      "name": "connected-scatter-plot"
+    },
+    {
+      "name": "error-bars"
+    }
+  ],
+  "Distributions": [
+    {
+      "name": "top-k-plot"
+    },
+    {
+      "name": "top-k-plot-with-others"
+    },
+    {
+      "name": "histogram"
+    },
+    {
+      "name": "histogram-null-values"
+    }
+  ],
+  "Geographic Maps": [
+    {
+      "name": "county-unemployment"
+    },
+    {
+      "name": "dorling-cartogram"
+    },
+    {
+      "name": "world-map"
+    },
+    {
+      "name": "earthquakes"
+    }
+  ],
+  "Tree Diagrams": [
+    {
+      "name": "tree-layout"
+    },
+    {
+      "name": "radial-tree-layout"
+    },
+    {
+      "name": "treemap"
+    },
+    {
+      "name": "circle-packing"
+    }
+  ],
+  "Network Diagrams": [
+    {
+      "name": "edge-bundling"
+    },
+    {
+      "name": "force-directed-layout"
+    },
+    {
+      "name": "reorderable-matrix"
+    },
+    {
+      "name": "arc-diagram"
+    }
+  ],
+  "Other Chart Types": [
+    {
+      "name": "heatmap"
+    },
+    {
+      "name": "density-heatmaps"
+    },
+    {
+      "name": "parallel-coordinates"
+    },
+    {
+      "name": "word-cloud"
+    }
+  ],
+  "Custom Designs": [
+    {
+      "name": "budget-forecasts"
+    },
+    {
+      "name": "wheat-and-wages"
+    },
+    {
+      "name": "falkensee-population"
+    },
+    {
+      "name": "annual-temperature"
+    }
+  ],
+  "Interaction Techniques": [
+    {
+      "name": "crossfilter-flights"
+    },
+    {
+      "name": "overview-plus-detail"
+    },
+    {
+      "name": "brushing-scatter-plots"
+    },
+    {
+      "name": "zoomable-scatter-plot"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "tcs.repo/v1",
+  "id": "vega-editor",
+  "modulePath": "deploy/takoform-edge-v1",
+  "kind": "worker",
+  "surface": "service",
+  "provider": "edge",
+  "category": "developer",
+  "tags": [
+    "developer",
+    "data-visualization",
+    "charts",
+    "vega",
+    "vega-lite"
+  ],
+  "suggestedName": "vega-editor",
+  "name": {
+    "ja": "Vega Editor",
+    "en": "Vega Editor"
+  },
+  "description": {
+    "ja": "Vega と Vega-Lite の仕様をライブ編集してインタラクティブなデータ可視化グラフを作成・検証できるオープンソース IDE です。サンプルギャラリー、データセット、SVG・PNG 書き出しに対応します。",
+    "en": "An open-source interactive IDE for authoring, debugging, and visualizing Vega and Vega-Lite chart specifications in the browser, with curated examples, built-in datasets, and SVG/PNG export."
+  },
+  "badge": {
+    "ja": "すぐ試せる",
+    "en": "Quick start"
+  },
+  "iconUrl": "deploy/takoform-edge-v1/icon.svg"
+}
