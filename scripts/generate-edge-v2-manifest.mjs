@@ -85,5 +85,7 @@ const totalBytes = reusedBytes + currentPaths.reduce((sum, path) => sum + localF
 if (files.length > 512) throw new Error(`asset count ${files.length} exceeds the Edge v2 limit of 512`);
 if (totalBytes > 128 * 1024 * 1024) throw new Error(`asset bytes ${totalBytes} exceed the Edge v2 limit of 128 MiB`);
 
-writeFileSync(outputPath, `${JSON.stringify({files}, null, 2)}\n`);
-console.log(JSON.stringify({outputPath, assetCommit, files: files.length, currentFiles: currentFiles.length, reusedFiles: reusable.length, bytes: totalBytes}, null, 2));
+const manifest = `${JSON.stringify({files}, null, 2)}\n`;
+const manifestSha256 = sha256(Buffer.from(manifest));
+if (!args.includes('--check-only')) writeFileSync(outputPath, manifest);
+console.log(JSON.stringify({outputPath, assetCommit, files: files.length, currentFiles: currentFiles.length, reusedFiles: reusable.length, bytes: totalBytes, manifestSha256, checkOnly: args.includes('--check-only')}, null, 2));
