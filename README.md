@@ -24,7 +24,7 @@ The OpenTofu module under [`deploy/takoform-edge-v1/`](deploy/takoform-edge-v1/)
 
 Build the root-origin bundle with `npm run vendor` followed by `npm run build:only -- --base=/`. The vendoring step copies the lockfile-selected Monaco Editor assets to `public/monaco/vs`; the editor loads those local files instead of requesting Monaco from a CDN. Monaco Editor, its React wrapper, and its loader license texts are copied under `public/licenses/` and included in the static output. The Edge asset manifest must include the generated Monaco files and stay within the provider's `<= 512` files and `<= 128 MiB` limits.
 
-The current v1 artifact remains an immutable historical release, and the v2.0.0 module currently points to that v1 manifest. Generate and pin a new manifest for any release that includes these local Monaco assets; do not rewrite the existing manifest or tag.
+The current v1 artifact remains an immutable historical release, and the v2.0.0 module currently points to that v1 manifest. After committing the new files under `deploy/takoform-edge-v2/artifacts/assets`, run `node scripts/generate-edge-v2-manifest.mjs --asset-commit <commit-sha>` to create the next immutable manifest. The generator reuses pinned v1 data, examples, and images, verifies their digests, and rejects bundles beyond the Edge limits. Do not rewrite the existing manifest or tag.
 
 ## Validation
 
