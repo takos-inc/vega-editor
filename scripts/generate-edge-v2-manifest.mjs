@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -66,6 +67,30 @@ const reusedBytes = reusable.reduce((sum, entry) => {
 }, 0);
 
 const currentPaths = listFiles(v2AssetsRoot);
+const objectFormat = execFileSync('git', ['rev-parse', '--show-object-format'], {cwd: root, encoding: 'utf8'}).trim();
+const treeOutput = execFileSync(
+  'git',
+  ['ls-tree', '-r', '-z', '--full-tree', assetCommit, '--', 'deploy/takoform-edge-v2/artifacts/assets'],
+  {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024},
+);
+const committedBlobs = new Map(
+  treeOutput
+    .split('\0')
+    .filter(Boolean)
+    .map((record) => {
+      const [metadata, committedPath] = record.split('\t');
+      return [committedPath, metadata.split(' ')[2]];
+    }),
+);
+for (const path of currentPaths) {
+  const bytes = localFile(v2AssetsRoot, path);
+  const gitHeader = Buffer.from(`blob ${bytes.byteLength}\0`);
+  const localGitBlob = createHash(objectFormat).update(gitHeader).update(bytes).digest('hex');
+  const committedPath = `deploy/takoform-edge-v2/artifacts/assets/${path}`;
+  if (committedBlobs.get(committedPath) !== localGitBlob) {
+    throw new Error(`asset bytes do not match the immutable commit ${assetCommit}: ${path}`);
+  }
+}
 const currentFiles = currentPaths.map((path) => {
   const bytes = localFile(v2AssetsRoot, path);
   return {
