@@ -2,3 +2,4 @@
 babel.config.js
 prettier.config.js
 tsconfig.json
+public/monaco/**

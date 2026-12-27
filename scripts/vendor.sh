@@ -4,10 +4,17 @@ set -e
 
 DATA=public/data
 SPEC=public/spec
+MONACO=public/monaco/vs
+VENDOR_TMP=$(mktemp -d "${TMPDIR:-/tmp}/vega-editor-vendor.XXXXXXXX")
+trap 'rm -rf "$VENDOR_TMP"' EXIT
 
 echo "Copying data to '$DATA'."
 rm -rf "$DATA"
 cp -R node_modules/vega-datasets/data/ "$DATA"
+echo "Copy Monaco assets to '$MONACO'."
+rm -rf "$MONACO"
+mkdir -p "$(dirname "$MONACO")"
+cp -R node_modules/monaco-editor/min/vs "$MONACO"
 
 echo "Copy examples to '$SPEC'."
 
@@ -15,7 +22,7 @@ echo "Copy examples to '$SPEC'."
 VEGA_VERSION=$(scripts/version.sh vega)
 VEGA_LITE_VERSION=$(scripts/version.sh vega-lite)
 
-pushd /tmp
+pushd "$VENDOR_TMP"
 curl "https://github.com/vega/vega/archive/refs/tags/v$VEGA_VERSION.tar.gz" -L -o vega.tar.gz
 curl "https://github.com/vega/vega-lite/archive/refs/tags/v$VEGA_LITE_VERSION.tar.gz" -L -o vl.tar.gz
 tar xzf vega.tar.gz "vega-$VEGA_VERSION/docs"
@@ -24,8 +31,8 @@ popd
 
 rm -rf "$SPEC"
 mkdir -p "$SPEC/vega" "$SPEC/vega-lite"
-cp "/tmp/vega-$VEGA_VERSION/docs/examples/"*.vg.json "$SPEC/vega"
-cp "/tmp/vega-lite-$VEGA_LITE_VERSION/examples/specs/"*.vl.json "$SPEC/vega-lite/"
+cp "$VENDOR_TMP/vega-$VEGA_VERSION/docs/examples/"*.vg.json "$SPEC/vega"
+cp "$VENDOR_TMP/vega-lite-$VEGA_LITE_VERSION/examples/specs/"*.vl.json "$SPEC/vega-lite/"
 
-cp "/tmp/vega-lite-$VEGA_LITE_VERSION/site/_data/examples.json" "$SPEC/vega-lite/index.json"
-cp "/tmp/vega-$VEGA_VERSION/docs/_data/examples.json" "$SPEC/vega/index.json"
+cp "$VENDOR_TMP/vega-lite-$VEGA_LITE_VERSION/site/_data/examples.json" "$SPEC/vega-lite/index.json"
+cp "$VENDOR_TMP/vega-$VEGA_VERSION/docs/_data/examples.json" "$SPEC/vega/index.json"

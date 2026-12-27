@@ -46,6 +46,7 @@ const schemas = [
 ];
 
 export default async function setupMonaco() {
+  loader.config({paths: {vs: `${import.meta.env.BASE_URL}monaco/vs`}});
   const monaco = await loader.init();
 
   monaco.languages.json.jsonDefaults.setDiagnosticsOptions({

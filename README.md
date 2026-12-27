@@ -12,7 +12,7 @@ This repository packages the upstream [vega/editor](https://github.com/vega/edit
 
 ## Deployment Architecture
 
-The OpenTofu module under [`deploy/takoform-edge-v1/`](deploy/takoform-edge-v1/) provisions a pure static-asset Edge Worker using `registry.opentofu.org/takos-inc/edge` (`v1.0.1`):
+The OpenTofu module under [`deploy/takoform-edge-v1/`](deploy/takoform-edge-v1/) provisions a pure static-asset Edge Worker using `registry.opentofu.org/takos-inc/edge` (`v1.0.1`). The [`deploy/takoform-edge-v2/`](deploy/takoform-edge-v2/) module uses the same immutable asset-manifest flow with the Edge v2 provider:
 
 - `edge_module_worker.app`
 - `edge_static_asset_bundle.assets` (immutable `StaticAssetBundle/1.0.0` pinned by Git commit SHA and SHA-256 digest)
@@ -22,7 +22,9 @@ The OpenTofu module under [`deploy/takoform-edge-v1/`](deploy/takoform-edge-v1/)
 
 ## Build Notes
 
-Built from upstream source with Vite (`vite build --base=/`) for root-origin hosting. All 75 Vega datasets plus a curated cross-category gallery of 44 Vega and 51 Vega-Lite examples (with matching preview thumbnails compiled into `index.json`) are included to fit cleanly within `StaticAssetBundle/1.0.0` limits (`<= 512` files, `<= 128 MiB`).
+Build the root-origin bundle with `npm run vendor` followed by `npm run build:only -- --base=/`. The vendoring step copies the lockfile-selected Monaco Editor assets to `public/monaco/vs`; the editor loads those local files instead of requesting Monaco from a CDN. Monaco Editor, its React wrapper, and its loader license texts are copied under `public/licenses/` and included in the static output. The Edge asset manifest must include the generated Monaco files and stay within the provider's `<= 512` files and `<= 128 MiB` limits.
+
+The current v1 artifact remains an immutable historical release, and the v2.0.0 module currently points to that v1 manifest. Generate and pin a new manifest for any release that includes these local Monaco assets; do not rewrite the existing manifest or tag.
 
 ## Validation
 
