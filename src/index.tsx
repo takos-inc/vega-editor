@@ -35,26 +35,33 @@ if (import.meta.hot) {
   });
 }
 
-try {
+async function startEditor() {
   console.log('Setting up Monaco editor...');
-  setupMonaco();
-  console.log('Monaco editor setup complete');
-} catch (error) {
-  console.error('Error during setup of Monaco editor:', error);
+  try {
+    await setupMonaco();
+    console.log('Monaco editor setup complete');
+  } catch (error) {
+    console.error('Error during setup of Monaco editor:', error);
+    const container = document.getElementById('root');
+    if (container) container.textContent = 'The editor could not start. Please reload this page to try again.';
+    return;
+  }
+
+  const container = document.getElementById('root');
+
+  if (container) {
+    const root = createRoot(container);
+    root.render(
+      <HashRouter>
+        <AppContextProvider>
+          <AppShell />
+        </AppContextProvider>
+      </HashRouter>,
+    );
+  }
 }
 
-const container = document.getElementById('root');
-
-if (container) {
-  const root = createRoot(container);
-  root.render(
-    <HashRouter>
-      <AppContextProvider>
-        <AppShell />
-      </AppContextProvider>
-    </HashRouter>,
-  );
-}
+void startEditor();
 
 /* tslint:disable */
 console.log('%cWelcome to the Vega-Editor!', 'font-size: 16px; font-weight: bold;');

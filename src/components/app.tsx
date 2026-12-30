@@ -2,7 +2,7 @@ import stringify from 'json-stringify-pretty-compact';
 import * as React from 'react';
 import * as vega from 'vega';
 import * as vegaLite from 'vega-lite';
-import {useCallback, useEffect} from 'react';
+import {useCallback, useEffect, useRef} from 'react';
 import {useParams, useLocation} from 'react-router-dom';
 import {MessageData} from 'vega-embed';
 import {mergeConfig} from 'vega';
@@ -32,10 +32,41 @@ type Props = {
 // so specs recompile with the fresh code without a page reload
 let activeVegaLite: typeof vegaLite = vegaLite;
 
+type ExampleCatalog = Record<string, string>;
+const exampleCatalogs = new Map<Mode, Promise<ExampleCatalog>>();
+
+function loadExampleCatalog(mode: Mode): Promise<ExampleCatalog> {
+  let pending = exampleCatalogs.get(mode);
+  if (!pending) {
+    pending = (async () => {
+      const response = await fetch(`${import.meta.env.BASE_URL}spec/${mode}/catalog.json`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const catalog: unknown = await response.json();
+      if (!catalog || typeof catalog !== 'object' || Array.isArray(catalog)) throw new Error('Invalid example catalog');
+      return catalog as ExampleCatalog;
+    })();
+    exampleCatalogs.set(mode, pending);
+  }
+  return pending.catch((error) => {
+    exampleCatalogs.delete(mode);
+    throw error;
+  });
+}
+
 const App: React.FC<Props> = (props) => {
   const appContext = useAppContext();
   const {state, setState} = appContext;
   const {editorRef, settings} = state;
+  const draftRef = useRef(state.editorString);
+  draftRef.current = state.editorString;
+  const exampleRequest = useRef(0);
+
+  useEffect(
+    () => () => {
+      exampleRequest.current += 1;
+    },
+    [],
+  );
 
   const params = useParams();
   const location = useLocation();
@@ -43,35 +74,37 @@ const App: React.FC<Props> = (props) => {
   const setExample = useCallback(
     async (parameter: {example_name: string; mode: string}) => {
       const name = parameter.example_name;
+      const mode = NAME_TO_MODE[parameter.mode];
+      if (!mode) return;
+      const request = ++exampleRequest.current;
+      const priorDraft = editorRef?.getValue() ?? draftRef.current;
       editorRef?.focus();
-
-      switch (parameter.mode) {
-        case 'vega': {
-          const r = await fetch(`./spec/vega/${name}.vg.json`);
-          const specText = await r.text();
-          setState((s) => ({
-            ...s,
-            editorString: specText,
-            mode: Mode.Vega,
-            selectedExample: name,
-            parse: true,
-            error: null,
-          }));
-          break;
+      try {
+        const catalog = await loadExampleCatalog(mode);
+        if (!Object.hasOwn(catalog, name) || typeof catalog[name] !== 'string') {
+          exampleCatalogs.delete(mode);
+          throw new Error('Example is missing from catalog');
         }
-        case 'vega-lite': {
-          const r = await fetch(`./spec/vega-lite/${name}.vl.json`);
-          const specText = await r.text();
-          setState((s) => ({
-            ...s,
-            editorString: specText,
-            mode: Mode.VegaLite,
-            selectedExample: name,
-            parse: true,
-            error: null,
-          }));
-          break;
-        }
+        if (request !== exampleRequest.current) return;
+        setState((s) =>
+          (editorRef?.getValue() ?? s.editorString) !== priorDraft
+            ? s
+            : {
+                ...s,
+                editorString: catalog[name],
+                mode,
+                selectedExample: name,
+                parse: true,
+                error: null,
+              },
+        );
+      } catch (error) {
+        if (request !== exampleRequest.current) return;
+        console.error('Error loading example:', error);
+        setState((s) => ({
+          ...s,
+          error: {message: `Could not load example ${name}. Your draft is unchanged. Please retry.`},
+        }));
       }
     },
     [setState, editorRef],
@@ -79,6 +112,7 @@ const App: React.FC<Props> = (props) => {
 
   const setEmptySpec = useCallback(
     (mode: Mode) => {
+      exampleRequest.current += 1;
       if (mode === Mode.Vega) {
         setState((s) => ({
           ...s,
@@ -100,6 +134,7 @@ const App: React.FC<Props> = (props) => {
 
   const setGist = useCallback(
     async (parameter: {id: string; filename: string; revision?: string}) => {
+      exampleRequest.current += 1;
       try {
         const gistApiUrl = `https://api.github.com/gists/${parameter.id}${
           parameter.revision !== undefined ? `/${parameter.revision}` : ''
@@ -182,6 +217,8 @@ const App: React.FC<Props> = (props) => {
           setEmptySpec(NAME_TO_MODE[parameter.mode]);
         } else if (parameter.id) {
           setGist(parameter);
+        } else {
+          exampleRequest.current += 1;
         }
       }
     },
@@ -342,12 +379,8 @@ const App: React.FC<Props> = (props) => {
 
     window.addEventListener('message', handleMessage, false);
 
-    if (params?.mode) {
-      const mode = params.mode.toLowerCase();
-      if (mode === 'vega' || mode === 'vega-lite') {
-        setState((s) => ({...s, mode: mode as Mode}));
-      }
-    }
+    // Apply the mode together with the loaded spec. A failed catalog request
+    // must not switch the current draft to a different language.
     setSpecInUrl(params);
 
     return () => {

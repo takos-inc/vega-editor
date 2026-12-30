@@ -1,5 +1,8 @@
 import {defineConfig, devices} from '@playwright/test';
 
+const builtBundle = process.env.VEGA_E2E_BUILT === '1';
+const port = builtBundle ? 4173 : 12345;
+
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -18,7 +21,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'http://localhost:1234',
+    baseURL: `http://127.0.0.1:${port}`,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -28,7 +31,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: {...devices['Desktop Chrome']},
+      use: {...devices['Desktop Chrome'], launchOptions: {executablePath: process.env.VEGA_CHROMIUM_EXECUTABLE}},
     },
 
     {
@@ -44,8 +47,10 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npm run start',
-    url: 'http://localhost:1234',
+    command: builtBundle
+      ? 'npm run preview -- --host 127.0.0.1 --port 4173 --base=/'
+      : 'npm run start -- --host 127.0.0.1 --port 12345 --strictPort',
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
   },
 });

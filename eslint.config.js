@@ -8,7 +8,16 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    ignores: ['dist/**', 'build/**', 'node_modules/**', 'public/**', '*.config.js', '*.config.ts', '*.config.cjs'],
+    ignores: [
+      'dist/**',
+      'build/**',
+      'node_modules/**',
+      'public/**',
+      'deploy/**/artifacts/assets/**',
+      '*.config.js',
+      '*.config.ts',
+      '*.config.cjs',
+    ],
   },
 
   js.configs.recommended,
@@ -95,7 +104,11 @@ export default [
   },
   prettierConfig,
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs,cjs}'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    files: ['**/*.{mjs,cjs}'],
+    languageOptions: {globals: globals.node},
   },
 ];

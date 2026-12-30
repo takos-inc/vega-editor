@@ -52,6 +52,7 @@
     "d3-array": "^3.2.4",
     "d3-geo-projection": "^4.0.0",
     "d3-scale": "^4.0.2",
+    "dompurify": "3.5.2",
     "elkjs": "^0.12.0",
     "history": "^5.3.0",
     "json-stringify-pretty-compact": "^4.0.0",
@@ -96,12 +97,11 @@
     ]
   },
   "scripts": {
-    "start": "vite",
+    "start": "node scripts/build-example-catalogs.mjs && vite",
     "build": "npm run clean && npm run vendor && npm run build:only",
-    "build:only": "vite build",
+    "build:only": "node scripts/build-example-catalogs.mjs && vite build",
     "preview": "vite preview",
     "clean": "del-cli dist public/spec public/data",
-    "postbuild": "rsync --ignore-existing -r public/* dist",
     "generate-example-images": "scripts/generate-example-images.sh",
     "vendor": "scripts/vendor.sh",
     "prepare": "npm run vendor",
@@ -119,5 +119,10 @@
     "fsevents@2.3.3": true,
     "fsevents@2.3.2": true,
     "postinstall-postinstall@2.1.0": true
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.2"
+    }
   }
 }

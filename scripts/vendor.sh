@@ -4,18 +4,12 @@ set -e
 
 DATA=public/data
 SPEC=public/spec
-MONACO=public/monaco/vs
 VENDOR_TMP=$(mktemp -d "${TMPDIR:-/tmp}/vega-editor-vendor.XXXXXXXX")
 trap 'rm -rf "$VENDOR_TMP"' EXIT
 
 echo "Copying data to '$DATA'."
 rm -rf "$DATA"
 cp -R node_modules/vega-datasets/data/ "$DATA"
-echo "Copy Monaco assets to '$MONACO'."
-rm -rf "$MONACO"
-mkdir -p "$(dirname "$MONACO")"
-cp -R node_modules/monaco-editor/min/vs "$MONACO"
-
 echo "Copy examples to '$SPEC'."
 
 # without v!

@@ -22,13 +22,19 @@ The OpenTofu module under [`deploy/takoform-edge-v1/`](deploy/takoform-edge-v1/)
 
 ## Build Notes
 
-Build the root-origin bundle with `npm run vendor` followed by `npm run build:only -- --base=/`. The vendoring step copies the lockfile-selected Monaco Editor assets to `public/monaco/vs`; the editor loads those local files instead of requesting Monaco from a CDN. Monaco Editor, its React wrapper, and its loader license texts are copied under `public/licenses/` and included in the static output. The Edge asset manifest must include the generated Monaco files and stay within the provider's `<= 512` files and `<= 128 MiB` limits.
+Build the root-origin bundle with `npm run vendor` followed by `npm run build:only -- --base=/`. The build collects the original text of every Vega and Vega-Lite example into one catalog per mode. Selecting an example downloads only its mode's catalog; the menu metadata stays in the app bundle. `npm run start` also regenerates the catalogs after vendoring for local development. Monaco is bundled from its ESM source by Vite; the bundled sanitizer resolves to the pinned `dompurify` dependency. Vite preserves the checkout's ignored `public/monaco` cache but omits its copied AMD files from `dist/`. Monaco Editor, its React wrapper, and its loader license texts are copied under `public/licenses/`; the DOMPurify Apache license is emitted from the pinned package into the static output.
 
-The v1 artifact and v2.0.0 tag remain immutable historical releases. This local candidate's Edge v2 module pins a new manifest after the generated files under `deploy/takoform-edge-v2/artifacts/assets` have been committed. For later updates, run `node scripts/generate-edge-v2-manifest.mjs --asset-commit <commit-sha>`; the generator verifies that candidate assets match that Git commit, reuses pinned v1 data, examples, and images, checks digests, and rejects bundles beyond the Edge limits. Do not rewrite existing manifests or tags.
+The v1 artifact and v2.0.0 tag remain immutable historical releases. To see the exact asset selection before assembling a candidate, run `node scripts/generate-edge-v2-manifest.mjs --plan-output <path-outside-repo>`. It selects the built app assets, both catalogs, all data files, and every thumbnail actually named by the example menus. The plan lists `newFiles` to copy from `dist/`; it reuses v1 files only when their bytes match this build. Individual spec files and thumbnails outside the menus are not needed in the Edge bundle. After the selected new files under `deploy/takoform-edge-v2/artifacts/assets` have been committed, run `node scripts/generate-edge-v2-manifest.mjs --asset-commit <commit-sha>`. The generator verifies those bytes against both `dist/` and the Git commit, rejects missing or extra candidate assets, and enforces `<= 512` files and `<= 128 MiB`. Do not rewrite existing manifests or tags.
 
 ## Validation
 
 ```sh
+npm run lint
+npx tsc --noEmit
+npx vitest run
+npm run build:only -- --base=/
+VEGA_E2E_BUILT=1 npx playwright test tests/e2e/test-runtime/offline-monaco.test.ts --project=chromium
+
 cd deploy/takoform-edge-v1
 tofu init -backend=false
 tofu validate

@@ -8,6 +8,8 @@ import vegaLiteSchema from 'vega-lite/vega-lite-schema.json';
 import vegaSchema from 'vega/vega-schema.json';
 
 import {loader} from '@monaco-editor/react';
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker.js?worker';
 
 addMarkdownProps(vegaSchema);
 addMarkdownProps(vegaLiteSchema);
@@ -46,8 +48,24 @@ const schemas = [
 ];
 
 export default async function setupMonaco() {
-  loader.config({paths: {vs: `${import.meta.env.BASE_URL}monaco/vs`}});
+  // Import the ESM build so Vite can replace Monaco's bundled DOMPurify with
+  // the lockfile-selected security update. The AMD min build cannot be patched
+  // by a package override and must never be copied into the public assets.
+  self.MonacoEnvironment = {
+    getWorker(_moduleId: string, label: string) {
+      return label === 'json' ? new JsonWorker() : new EditorWorker();
+    },
+  };
+  const monacoModule = await import('monaco-editor');
+  // The ESM entry exports JSON as a sibling of `languages`, whereas the AMD
+  // build exposed it as `languages.json`. Keep that public shape for the app.
+  const monacoApi = {
+    ...monacoModule,
+    languages: {...monacoModule.languages, json: monacoModule.json},
+  };
+  loader.config({monaco: monacoApi});
   const monaco = await loader.init();
+  (window as unknown as {monaco: typeof monaco}).monaco = monaco;
 
   monaco.languages.json.jsonDefaults.setDiagnosticsOptions({
     comments: 'warning',
