@@ -103,3 +103,32 @@
   background-color: var(--light-gray-color);
   z-index: 10;
 }
+
+@media only screen and (max-width: 900px) {
+  .chart-scroll {
+    container-type: size;
+  }
+
+  .chart-scroll .chart svg,
+  .chart-scroll .chart canvas {
+    max-width: calc(100cqw - 12px);
+    max-height: calc(100cqh - 24px);
+    height: auto;
+  }
+
+  .versions {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .chart-container {
+    padding: 6px;
+  }
+
+  .chart-scroll .chart {
+    max-width: 100%;
+    margin-right: 0;
+    padding: 4px;
+  }
+}

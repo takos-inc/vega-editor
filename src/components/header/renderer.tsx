@@ -36,6 +36,7 @@ const Header: React.FC<Props> = ({showExample}) => {
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [gistModalOpen, setGistModalOpen] = useState(false);
   const [examplesModalOpen, setExamplesModalOpen] = useState(showExample);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   const scrollHandlers = useRef(new WeakMap());
 
@@ -690,79 +691,94 @@ const Header: React.FC<Props> = ({showExample}) => {
   }, []);
 
   return (
-    <div className="app-header" role="banner">
+    <div className={mobileMoreOpen ? 'app-header mobile-more-open' : 'app-header'} role="banner">
       <section className="left-section">
         {modeSwitcher}
         <span ref={splitButtonRef} className={splitClass}>
           {runButton}
           {autoRunToggle}
         </span>
-        {optionsButton}
+        <div id="mobile-secondary-actions" className="secondary-left" onClick={() => setMobileMoreOpen(false)}>
+          {optionsButton}
 
-        <PortalWithState closeOnEsc>
-          {({openPortal, closePortal, isOpen, portal}) => (
-            <>
-              <span onClick={openPortal}>{exportButton}</span>
-              {portal(
-                <div className="modal-background" onClick={closePortal}>
-                  <div className="modal" onClick={(e) => e.stopPropagation()}>
-                    <div>
-                      <button className="close-button" onClick={closePortal}>
-                        <X />
-                      </button>
+          <PortalWithState closeOnEsc>
+            {({openPortal, closePortal, isOpen, portal}) => (
+              <>
+                <span onClick={openPortal}>{exportButton}</span>
+                {portal(
+                  <div className="modal-background" onClick={closePortal}>
+                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                      <div>
+                        <button className="close-button" onClick={closePortal}>
+                          <X />
+                        </button>
+                      </div>
+                      <div className="modal-body">{exportContent}</div>
                     </div>
-                    <div className="modal-body">{exportContent}</div>
-                  </div>
-                </div>,
-              )}
-            </>
-          )}
-        </PortalWithState>
+                  </div>,
+                )}
+              </>
+            )}
+          </PortalWithState>
 
-        <PortalWithState closeOnEsc>
-          {({openPortal, closePortal, isOpen, portal}) => (
-            <>
-              <span onClick={openPortal}>{shareButton}</span>
-              {portal(
-                <div className="modal-background" onClick={closePortal}>
-                  <div className="modal" onClick={(e) => e.stopPropagation()}>
-                    <div>
-                      <button className="close-button" onClick={closePortal}>
-                        <X />
-                      </button>
+          <PortalWithState closeOnEsc>
+            {({openPortal, closePortal, isOpen, portal}) => (
+              <>
+                <span onClick={openPortal}>{shareButton}</span>
+                {portal(
+                  <div className="modal-background" onClick={closePortal}>
+                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                      <div>
+                        <button className="close-button" onClick={closePortal}>
+                          <X />
+                        </button>
+                      </div>
+                      <div className="modal-body">{shareContent}</div>
                     </div>
-                    <div className="modal-body">{shareContent}</div>
-                  </div>
-                </div>,
-              )}
-            </>
-          )}
-        </PortalWithState>
+                  </div>,
+                )}
+              </>
+            )}
+          </PortalWithState>
 
-        <PortalWithState closeOnEsc>
-          {({openPortal, closePortal, isOpen, portal}) => (
-            <>
-              <span onClick={openPortal}>{gistButton}</span>
-              {portal(
-                <div className="modal-background" onClick={closePortal}>
-                  <div className="modal" onClick={(e) => e.stopPropagation()}>
-                    <div>
-                      <button className="close-button" onClick={closePortal}>
-                        <X />
-                      </button>
+          <PortalWithState closeOnEsc>
+            {({openPortal, closePortal, isOpen, portal}) => (
+              <>
+                <span onClick={openPortal}>{gistButton}</span>
+                {portal(
+                  <div className="modal-background" onClick={closePortal}>
+                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                      <div>
+                        <button className="close-button" onClick={closePortal}>
+                          <X />
+                        </button>
+                      </div>
+                      <div className="modal-body">{renderGist(closePortal)}</div>
                     </div>
-                    <div className="modal-body">{renderGist(closePortal)}</div>
-                  </div>
-                </div>,
-              )}
-            </>
-          )}
-        </PortalWithState>
+                  </div>,
+                )}
+              </>
+            )}
+          </PortalWithState>
+        </div>
 
         <PortalWithState closeOnEsc>
           {({openPortal, closePortal, isOpen, portal}) => (
             <>
-              <span onClick={openPortal}>{examplesButton}</span>
+              <span
+                className="examples-trigger"
+                role="button"
+                tabIndex={0}
+                onClick={openPortal}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openPortal();
+                  }
+                }}
+              >
+                {examplesButton}
+              </span>
               {portal(
                 <div className="modal-background" onClick={closePortal}>
                   <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -800,9 +816,18 @@ const Header: React.FC<Props> = ({showExample}) => {
             </>
           )}
         </PortalWithState>
+        <button
+          type="button"
+          className="mobile-more-button"
+          aria-expanded={mobileMoreOpen}
+          aria-controls="mobile-secondary-actions mobile-right-actions"
+          onClick={() => setMobileMoreOpen((isOpenNow) => !isOpenNow)}
+        >
+          More
+        </button>
       </section>
 
-      <section className="right-section">
+      <section id="mobile-right-actions" className="right-section" onClick={() => setMobileMoreOpen(false)}>
         <PortalWithState closeOnEsc>
           {({openPortal, closePortal, isOpen, portal}) => (
             <>
